@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delayed Element Fixture</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; background: #f5f6f8; margin: 0; padding: 40px; color: #1f2328; }
+  .card { max-width: 520px; margin: 0 auto; background: #fff; border-radius: 10px; padding: 32px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  h1 { font-size: 22px; margin: 0 0 24px; }
+  #status { font-size: 20px; font-weight: 600; padding: 16px; border-radius: 8px; text-align: center; }
+  .pending { background: #fff4d6; color: #8a5a00; }
+  .done { background: #dcf5e3; color: #146c2e; }
+  #continue-btn { display: none; margin-top: 20px; width: 100%; padding: 12px; font-size: 16px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; cursor: pointer; }
+  #result { margin-top: 16px; text-align: center; font-weight: 600; color: #2563eb; }
+  #elapsed { margin-top: 24px; font-size: 13px; color: #6b7280; text-align: center; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Order Status</h1>
+  <div id="status" class="pending">Processing order</div>
+  <button id="continue-btn" type="button">Continue</button>
+  <div id="result"></div>
+  <div id="elapsed">Elapsed: 0s</div>
+</div>
+<script>
+  const DELAY_SECONDS = 15;
+  const start = Date.now();
+  const status = document.getElementById('status');
+  const btn = document.getElementById('continue-btn');
+  const elapsed = document.getElementById('elapsed');
+  const timer = setInterval(() => {
+    const s = Math.floor((Date.now() - start) / 1000);
+    elapsed.textContent = 'Elapsed: ' + s + 's';
+    if (s >= DELAY_SECONDS) {
+      status.textContent = 'Order Confirmed';
+      status.className = 'done';
+      btn.style.display = 'block';
+      clearInterval(timer);
+      elapsed.textContent = 'Elapsed: ' + s + 's (ready)';
+    }
+  }, 250);
+  btn.addEventListener('click', () => {
+    document.getElementById('result').textContent = 'Thank you! Your order is complete.';
+  });
+</script>
+</body>
+</html>
